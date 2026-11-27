@@ -1,5 +1,5 @@
 // Personalize these values before publishing. Leave unavailable links empty.
-const profile = {name:'Elvira Agoua', email:'', github:'', linkedin:'', cv:''};
+const profile = {name:'Elvira Agoua', email:'aagou030@uottawa.ca', github:'https://github.com/ChatChat04', linkedin:'https://www.linkedin.com/in/elvira-agoua-962550452', cvEn:'cv/Elvira-Agoua-CV-EN.pdf', cvFr:'cv/Elvira-Agoua-CV-FR.pdf'};
 const projects = [
   {
     "name": "uJay",
@@ -191,4 +191,6 @@ function render(filter='all'){list.replaceChildren();projects.filter(p=>(showDat
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{render(b.dataset.filter);if(b.classList.contains('folder'))document.querySelector('.projecthead').scrollIntoView({block:'start'});}));render();document.querySelector('#close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 const theme=document.querySelector('#theme');theme.onclick=()=>{const dark=document.body.classList.toggle('dark');theme.textContent=dark?'☀':'☾';theme.setAttribute('aria-pressed',String(dark));};let water=0;document.querySelector('#water').onclick=()=>{water=water===4?0:water+1;document.querySelector('#plant-art').textContent=['🌱','🌿','🪴','🌷','🌻'][water];document.querySelector('#plant-status').textContent=water===4?'Look, it bloomed! Thanks for visiting.':`Growth: ${water}/4`;document.querySelector('#water').textContent=water===4?'Start again':'Water me 💧';};
 
-const links=document.querySelector('#links');for(const [label,url] of [['Email',profile.email?'mailto:'+profile.email:''],['GitHub',profile.github],['LinkedIn',profile.linkedin],['Download CV',profile.cv]]){if(url){const a=node('a',label,'primary');a.href=url;links.append(a);}}if(!links.children.length)document.querySelector('#contact-note').textContent='Contact links will be added before publication.';
+const links=document.querySelector('#links');
+const resumeLinks=document.querySelector('#resume-links');
+for(const [label,url,target,cls] of [['✉  Email me',profile.email?'mailto:'+profile.email:'',links,'contact-pill'],['in  LinkedIn',profile.linkedin,links,'contact-pill'],['⌘  GitHub',profile.github,links,'contact-pill'],['↓  English',profile.cvEn,resumeLinks,'primary'],['↓  Français',profile.cvFr,resumeLinks,'primary']]){if(url){const a=node('a',label,cls);a.href=url;if(target===resumeLinks)a.setAttribute('download','');target.append(a);}}
