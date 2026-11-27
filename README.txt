@@ -1,0 +1,3 @@
+Open index.html in your browser. Keep images, style.css and script.js together. To restore Data Lab, set showDataLab = true in script.js and update the Netflix project details. Add contact links in profile before publishing. Blackjack language is not specified pending confirmation.
+
+V4: To replace a cover, put your licensed illustration in covers/ and update its filename/extension in script.js (the cover image src line), or replace the corresponding SVG with your own SVG. The included covers are temporary original vector placeholders. Galleries support previous/next, thumbnails, and arrow keys.
